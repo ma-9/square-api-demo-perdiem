@@ -1,0 +1,15 @@
+# Keep the build context small and secrets out of the image.
+node_modules
+**/node_modules
+**/dist
+.git
+.gitignore
+# Secrets: compose injects .env at runtime via env_file, so it must not be
+# baked into an image layer.
+.env
+.env.local
+*.log
+coverage
+.vite
+.DS_Store
+README.md

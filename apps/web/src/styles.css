@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Design tokens. The palette lives in CSS custom properties so the
+ * `[data-theme='dark']` block re-skins the whole app at runtime — Tailwind
+ * colour utilities (configured in tailwind.config.js) resolve to these vars.
+ */
+@layer base {
+  :root {
+    --ink: #141414;
+    --ink-soft: #3a3d47;
+    --paper: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #eef0f3;
+    --border: #e7e9ee;
+    --border-strong: #d3d8df;
+
+    --brand: #0171ea;
+    --brand-hover: #015fc9;
+    --brand-soft: #e4efff;
+    --brand-contrast: #ffffff;
+
+    --accent: #ffbb80;
+    --accent-soft: #ffe6d1;
+
+    --gold: #f5a524;
+    --heart: #ef4444;
+
+    --muted: #6b7280;
+    --danger: #b3261e;
+    --success: #1f9d55;
+
+    --shadow-sm: 0 1px 2px rgb(20 23 33 / 6%), 0 1px 3px rgb(20 23 33 / 5%);
+    --shadow-md: 0 4px 12px rgb(20 23 33 / 8%), 0 2px 6px rgb(20 23 33 / 5%);
+    --shadow-lg: 0 18px 44px rgb(20 23 33 / 14%), 0 6px 14px rgb(20 23 33 / 8%);
+
+    --navbar-h: 68px;
+    --navbar-h-sm: 110px;
+    --sidebar-w: 260px;
+  }
+
+  :root[data-theme='dark'] {
+    --ink: #e8eaed;
+    --ink-soft: #aab1bb;
+    --paper: #0f1115;
+    --surface: #171a1f;
+    --surface-2: #20242b;
+    --border: #262b33;
+    --border-strong: #333a44;
+
+    --brand: #4d9bff;
+    --brand-hover: #6bb0ff;
+    --brand-soft: #14243a;
+    --brand-contrast: #0b1220;
+
+    --accent: #ffbb80;
+    --accent-soft: #2a1f14;
+
+    --gold: #ffc043;
+    --heart: #ff6b6b;
+
+    --muted: #8b929c;
+    --danger: #ff6b6b;
+    --success: #4ade80;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-md: 0 6px 18px rgb(0 0 0 / 45%);
+    --shadow-lg: 0 18px 44px rgb(0 0 0 / 60%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--navbar-h) + 24px);
+  }
+
+  @media (max-width: 759px) {
+    html {
+      scroll-padding-top: calc(var(--navbar-h-sm) + 16px);
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: theme('fontFamily.body');
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where(a, button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/**
+ * WOW.js reveal integration. `wow-on` (set by the boot script in index.html)
+ * pre-hides `.wow` elements only in a real browser — never under jsdom, so test
+ * queries still see visible content. `--animate-duration` shortens animate.css's
+ * default 1s so a grid of cards reveals snappily.
+ */
+html.wow-on .wow {
+  visibility: hidden;
+}
+
+.wow {
+  --animate-duration: 480ms;
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover so the sticky header sits correctly under a notch. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Browse the menu for your nearest location." />
+    <meta name="theme-color" content="#141414" />
+    <title>Menu</title>
+    <script>
+      // Resolve the theme before first paint to avoid a flash of the wrong one:
+      // an explicit stored choice wins, otherwise follow the OS preference.
+      (function () {
+        try {
+          var stored = localStorage.getItem('perdiem.theme');
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+
+      // Enable WOW.js scroll-reveal pre-hiding only when motion is allowed, and
+      // before first paint to avoid a flash. This class never gets set under
+      // jsdom (tests render <App/> directly and don't load this file), so test
+      // queries always see visible content.
+      (function () {
+        try {
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('wow-on');
+          }
+        } catch (e) {
+          /* leave content visible */
+        }
+      })();
+    </script>
+    <!-- WOW.js is a classic-script global library (it attaches `WOW` to window),
+         so it's loaded here rather than bundled. `defer` runs it after parse and
+         before the app mounts, so window.WOW is ready for useWow. -->
+    <script defer src="/vendor/wow.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

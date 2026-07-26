@@ -1,0 +1,27 @@
+{
+  "name": "perdiem-menu",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Square-backed restaurant menu viewer — Per Diem full stack challenge",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @perdiem/api",
+    "dev:web": "npm run dev -w @perdiem/web",
+    "seed": "npm run seed -w @perdiem/api",
+    "build": "npm run build -w @perdiem/web",
+    "test": "npm run test -w @perdiem/api && npm run test -w @perdiem/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
